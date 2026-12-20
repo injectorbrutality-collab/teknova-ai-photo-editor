@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff"><meta name="description" content="TEKNOVA AI Photo Editor — edit foto cukup dengan prompt.">
+  <title>TEKNOVA — AI Photo Editor</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="top-spacer"></div><div class="pro-pill">♛ PRO</div>
+    </header>
+
+    <main>
+      <section id="homePage" class="page active">
+        <div class="brand">
+          <img src="/teknova-logo.png" alt="TEKNOVA" onerror="this.style.display='none'">
+          <div class="fallback-mark">T<span>N</span></div>
+          <div class="brand-name">TEK<span>N</span>OVA</div>
+          <div class="brand-line"><i></i></div>
+          <h1>AI Photo Editor</h1><p>Edit foto apa pun hanya dengan prompt</p>
+        </div>
+
+        <div class="upload-card" id="homeDrop">
+          <div class="upload-icon">♧</div><strong>Unggah Foto</strong>
+          <small>JPG, PNG, WEBP hingga 10MB</small>
+          <button class="gradient-btn" id="homeUpload">＋ Unggah Foto</button>
+        </div>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+
+        <div class="section-head"><h2>Prompt Populer</h2><button class="link-btn" id="allPrompts">Lihat semua</button></div>
+        <div id="promptList" class="prompt-list"></div>
+
+        <div class="section-head history-head"><h2>Riwayat Edit</h2><button class="link-btn" id="allHistory">Lihat semua</button></div>
+        <div id="homeHistory" class="history-list"><div class="empty">Belum ada riwayat edit.</div></div>
+      </section>
+
+      <section id="editorPage" class="page">
+        <div class="page-title"><button class="icon-btn back-home">‹</button><h2>Buat Edit Baru</h2><div class="pro-pill">♛ PRO</div></div>
+        <div class="steps"><div class="step done"><b>1</b><span>Unggah Foto</span></div><i></i><div class="step current"><b>2</b><span>Tulis Prompt</span></div><i></i><div class="step"><b>3</b><span>Hasil Edit</span></div></div>
+        <div class="preview-wrap" id="previewWrap">
+          <img id="sourcePreview" alt="Foto yang akan diedit">
+          <button class="change-photo" id="changePhoto">▧ Ganti Foto</button>
+        </div>
+        <label class="field-label" for="promptInput">Jelaskan edit yang diinginkan</label>
+        <textarea id="promptInput" maxlength="500" placeholder="Contoh: Ganti background menjadi pantai saat sunset, tambahkan cahaya hangat, buat warna lebih vibrant namun natural."></textarea>
+        <div class="counter"><span id="promptHint">Gunakan instruksi yang jelas dan spesifik.</span><span id="counter">0/500</span></div>
+        <div class="section-head inspiration-head"><h3>Inspirasi Prompt</h3><button class="link-btn" id="moreIdeas">Lihat semua</button></div>
+        <div class="chips">
+          <button class="chip selected" data-prompt="Ubah background foto menjadi tempat yang indah dan realistis, pertahankan subjek utama.">Background</button>
+          <button class="chip" data-prompt="Perbaiki pencahayaan agar lebih seimbang, cerah, dan natural.">Cahaya</button>
+          <button class="chip" data-prompt="Tingkatkan warna agar lebih hidup tetapi tetap natural dan realistis.">Warna</button>
+          <button class="chip" data-prompt="Buat foto dengan gaya sinematik, pencahayaan dramatis, dan detail realistis.">Gaya</button>
+          <button class="chip" data-prompt="Hapus objek yang mengganggu dari latar belakang foto.">Objek</button>
+          <button class="chip" data-prompt="Perbaiki kualitas foto, ketajaman, noise, dan detail tanpa mengubah wajah atau identitas.">Perbaiki Foto</button>
+        </div>
+        <button class="gradient-btn edit-btn" id="editBtn">✦ Edit dengan AI</button>
+        <p class="privacy-note">♢ Foto Anda diproses dengan aman dan tidak dipublikasikan.</p>
+        <div id="loadingBox" class="loading-box" hidden><div class="spinner"></div><strong>Sedang mengedit foto...</strong><span>Proses biasanya membutuhkan beberapa puluh detik. Jangan tutup halaman.</span></div>
+      </section>
+
+      <section id="resultPage" class="page">
+        <div class="page-title"><button class="icon-btn back-editor">‹</button><h2>Hasil Edit</h2><button class="icon-btn" id="goHome">⌂</button></div>
+        <div class="before-after-tabs"><button class="active" id="beforeTab">Sebelum</button><button id="afterTab">Sesudah</button></div>
+        <div class="compare" id="compare">
+          <img id="beforeImage" alt="Sebelum"><img id="afterImage" alt="Sesudah">
+          <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Geser untuk membandingkan">
+          <div class="compare-line"></div><div class="compare-handle">◀▶</div>
+        </div>
+        <div class="success-card"><span class="sparkle">✦</span><div><strong>Edit berhasil!</strong><small>Foto berhasil diedit sesuai prompt Anda.</small></div><span class="check">✓</span></div>
+        <div class="prompt-card"><div class="prompt-card-head"><strong>Prompt Anda</strong><button id="copyPrompt" class="icon-btn small">▢</button></div><p id="resultPrompt"></p></div>
+        <div class="action-grid">
+          <button class="action primary" id="downloadBtn"><b>↓</b><span>Unduh HD</span></button>
+          <button class="action" id="shareBtn"><b>♧</b><span>Bagikan</span></button>
+          <button class="action" id="saveBtn"><b>▱</b><span>Simpan</span></button>
+          <button class="action" id="editAgainBtn"><b>⟳</b><span>Edit Lagi</span></button>
+        </div>
+        <div class="rating-card"><strong>Beri rating hasil ini</strong><div class="stars" id="stars"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div><small id="ratingMessage"></small></div>
+      </section>
+
+      <section id="historyPage" class="page">
+        <div class="page-title"><button class="icon-btn back-home">‹</button><h2>Riwayat Edit</h2><span></span></div>
+        <div id="fullHistory" class="history-list"><div class="empty">Belum ada riwayat edit.</div></div>
+      </section>
+      <section id="profilePage" class="page">
+        <div class="page-title"><button class="icon-btn back-home">‹</button><h2>Profil</h2><span></span></div>
+        <div class="profile-card"><div class="avatar">T</div><h3>Pengguna TEKNOVA</h3><p>AI Photo Editor</p></div>
+        <div class="settings-list"><div>Model AI <b>bwr-image</b></div><div>Penyedia AI <b>BangunWeb</b></div><div>Versi aplikasi <b>1.0.0</b></div></div>
+      </section>
+      <section id="promptPage" class="page">
+        <div class="page-title"><button class="icon-btn back-home">‹</button><h2>Prompt Populer</h2><span></span></div>
+        <div id="allPromptList" class="prompt-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-page="homePage"><b>⌂</b><span>Beranda</span></button>
+      <button class="nav-item" data-page="historyPage"><b>◷</b><span>Riwayat</span></button>
+      <button class="nav-add" id="navAdd">＋</button>
+      <button class="nav-item" data-page="promptPage"><b>▧</b><span>Prompt</span></button>
+      <button class="nav-item" data-page="profilePage"><b>♙</b><span>Profil</span></button>
+    </nav>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script src="/app.js"></script>
+</body></html>
