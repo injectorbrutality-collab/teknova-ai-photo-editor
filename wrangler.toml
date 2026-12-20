@@ -7,3 +7,11 @@ directory = "./public"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
 run_worker_first = ["/api/*"]
+
+# Bawaan: Kenari (https://kenari.id/v1), model gpt-image-2. Anda hanya perlu memasang API key:
+#   npx wrangler secret put API_KEY      (atau lewat Cloudflare > Settings > Variables and Secrets)
+# Untuk penyedia/model lain (opsional), hapus tanda # lalu isi:
+# [vars]
+# API_BASE = "https://alamat-penyedia/v1"
+# IMAGE_MODEL = "nama-model"
+# PROVIDER_NAME = "Nama"

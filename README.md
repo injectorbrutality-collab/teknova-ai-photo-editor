@@ -1,6 +1,6 @@
 # TEKNOVA AI Photo Editor
 
-Aplikasi web mobile-first untuk mengedit foto dengan prompt menggunakan BangunWeb AI Router.
+Aplikasi web mobile-first untuk mengedit foto dengan prompt (penyedia AI bawaan: Kenari, dapat diganti).
 
 ## Fitur
 - Upload JPG, PNG, WEBP (maks. 10 MB)
@@ -56,19 +56,10 @@ npm run deploy
 - Unggahan foto: HEIC/HEIF, tipe kosong, atau di atas 10 MB otomatis dikonversi ke JPEG (maks. 2048 px) di browser; jika tetap gagal tampil pesan yang jelas.
 
 
-## Integrasi Alat Ajaib Studio
-- Tambahkan Cloudflare Worker Secret `AAS_API_KEY` dari menu Developer API bot Alat Ajaib Studio.
-- Endpoint yang diproxy: models, voices, balance, Motion Control, status job, dan Voice Studio.
-- Fitur Motion Control menerima foto JPG/PNG/WEBP dan video MP4/WEBM; masing-masing maksimal 10 MB, video maksimal 15 detik.
-- Fitur Voice Studio menerima teks maksimal 5.000 karakter.
-- Motion Control asinkron; UI memeriksa status setiap 15 detik. URL output penyedia berlaku 24 jam.
-- API key tidak pernah dikirim ke browser.
-- Tidak memakai R2. Hasil disajikan melalui URL penyedia untuk diunduh; tidak ada penyimpanan permanen/sinkronisasi lintas perangkat untuk media AAS.
+## Penyedia AI: Kenari (bawaan)
+Aplikasi sudah diatur memakai Kenari (`https://kenari.id/v1`, model `gpt-image-2`, sekitar Rp125 per gambar menurut daftar harga Kenari; cek harga terbaru di dashboard). Yang perlu Anda lakukan hanya:
+1. Buat API key di dashboard Kenari (format `kn-...`) dan pastikan saldo/paket aktif. Model gambar tidak termasuk model gratis.
+2. Di Cloudflare: Worker > Settings > Variables and Secrets > tambah **Secret** bernama `API_KEY`, isi dengan key tersebut.
+3. Deploy ulang, buka `/api/health` (harus `"configured": true`), lalu coba satu edit foto.
 
-### Secret
-```bash
-npx wrangler secret put AAS_API_KEY
-```
-
-### PENTING sebelum dipublikasikan
-Versi sumber TEKNOVA ini belum memiliki sistem akun/login, pembatasan pengguna, maupun sistem kredit milik TEKNOVA. Karena itu endpoint `/api/aas/*` belum aman dibuka ke publik tanpa lapisan autentikasi dan pembatasan pemakaian di depan Worker. Siapa pun yang dapat memanggil endpoint tersebut berpotensi memakai saldo API pemilik. Uji dahulu di lingkungan terbatas/Cloudflare Access; sebelum akses publik, tambahkan autentikasi dan kontrol kuota per pengguna. CORS bukan pengganti autentikasi.
+Opsional: variable `IMAGE_MODEL` untuk model lain dari `GET https://kenari.id/v1/models` yang menerima gambar sebagai input (mis. `nano-banana-3`, `muse-image`), `API_BASE` untuk penyedia lain berformat OpenAI, dan `PROVIDER_NAME`.
