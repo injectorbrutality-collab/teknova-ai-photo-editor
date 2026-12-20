@@ -52,3 +52,23 @@ npm run deploy
 - Worker: penanganan error lebih rapi (JSON selalu), hasil berupa URL diubah ke data URL, tipe gambar hasil dideteksi, `compatibility_date` diturunkan ke tanggal yang didukung Wrangler.
 - Opsional: variabel `IMAGE_SIZE` (bawaan `1024x1024`) untuk mengubah ukuran keluaran bila BangunWeb mendukung nilai lain.
 - Logo tidak lagi tampil ganda; monogram hanya muncul bila `teknova-logo.png` gagal dimuat.
+
+- Unggahan foto: HEIC/HEIF, tipe kosong, atau di atas 10 MB otomatis dikonversi ke JPEG (maks. 2048 px) di browser; jika tetap gagal tampil pesan yang jelas.
+
+
+## Integrasi Alat Ajaib Studio
+- Tambahkan Cloudflare Worker Secret `AAS_API_KEY` dari menu Developer API bot Alat Ajaib Studio.
+- Endpoint yang diproxy: models, voices, balance, Motion Control, status job, dan Voice Studio.
+- Fitur Motion Control menerima foto JPG/PNG/WEBP dan video MP4/WEBM; masing-masing maksimal 10 MB, video maksimal 15 detik.
+- Fitur Voice Studio menerima teks maksimal 5.000 karakter.
+- Motion Control asinkron; UI memeriksa status setiap 15 detik. URL output penyedia berlaku 24 jam.
+- API key tidak pernah dikirim ke browser.
+- Tidak memakai R2. Hasil disajikan melalui URL penyedia untuk diunduh; tidak ada penyimpanan permanen/sinkronisasi lintas perangkat untuk media AAS.
+
+### Secret
+```bash
+npx wrangler secret put AAS_API_KEY
+```
+
+### PENTING sebelum dipublikasikan
+Versi sumber TEKNOVA ini belum memiliki sistem akun/login, pembatasan pengguna, maupun sistem kredit milik TEKNOVA. Karena itu endpoint `/api/aas/*` belum aman dibuka ke publik tanpa lapisan autentikasi dan pembatasan pemakaian di depan Worker. Siapa pun yang dapat memanggil endpoint tersebut berpotensi memakai saldo API pemilik. Uji dahulu di lingkungan terbatas/Cloudflare Access; sebelum akses publik, tambahkan autentikasi dan kontrol kuota per pengguna. CORS bukan pengganti autentikasi.
