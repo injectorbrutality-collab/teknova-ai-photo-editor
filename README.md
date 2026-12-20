@@ -44,3 +44,11 @@ npm run deploy
 - BangunWeb memproses permintaan secara sinkron. Worker memberi batas tunggu 5 menit.
 - Model gambar ditagih per gambar sesuai paket akun BangunWeb; cek harga dan saldo di dashboard sebelum digunakan.
 - Untuk menjaga kemiripan wajah, tulis satu perubahan utama per permintaan dan hindari meminta banyak perubahan besar sekaligus.
+
+
+## Perbaikan terbaru
+- Menambahkan fungsi `showPage` dan `toast` yang hilang dari `app.js` (navigasi, tombol, dan notifikasi sebelumnya tidak berfungsi).
+- Batas unggahan di tampilan disamakan 10 MB (sebelumnya 20 MB sehingga ditolak server).
+- Worker: penanganan error lebih rapi (JSON selalu), hasil berupa URL diubah ke data URL, tipe gambar hasil dideteksi, `compatibility_date` diturunkan ke tanggal yang didukung Wrangler.
+- Opsional: variabel `IMAGE_SIZE` (bawaan `1024x1024`) untuk mengubah ukuran keluaran bila BangunWeb mendukung nilai lain.
+- Logo tidak lagi tampil ganda; monogram hanya muncul bila `teknova-logo.png` gagal dimuat.
